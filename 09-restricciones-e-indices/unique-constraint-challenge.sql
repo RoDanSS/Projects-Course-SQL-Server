@@ -1,0 +1,18 @@
+select * from hcm.departments
+
+alter table hcm.departments
+
+
+add constraint uk_departments_department_name unique (department_name);
+select 
+	tc.TABLE_SCHEMA,
+	tc.TABLE_NAME,
+	tc.CONSTRAINT_TYPE,
+	tc.CONSTRAINT_NAME,
+	CCU.COLUMN_NAME
+from INFORMATION_SCHEMA.TABLE_CONSTRAINTS TC
+JOIN INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE CCU
+ON TC.CONSTRAINT_NAME = CCU.CONSTRAINT_NAME
+AND TC.TABLE_NAME = CCU.TABLE_NAME
+AND TC.TABLE_SCHEMA = CCU.TABLE_SCHEMA
+WHERE TC.TABLE_SCHEMA = 'hcm' and tc.TABLE_NAME = 'employees' 
